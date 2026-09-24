@@ -1,15 +1,41 @@
-local api = require("damage.api")
+local Event      = require('damage.Event')
+local Type       = require('damage.Type')
+local TypeEvent  = require('damage.Type.Event')
+local Periodical = require('damage.Periodical')
 
 
-damage = {} -- luacheck: ignore unused global variable damage
+--- @param player    Player
+--- @param hp_change number
+--- @param reason    PlayerHPChangeReason
+core.register_on_player_hpchange(function(player, hp_change, reason)
+	if hp_change < 0 then
+		local damage_type = Type.detect(reason)
+		hp_change = Type:of(damage_type):modify_hp(player, hp_change, reason)
+		Event:trigger(Event.Type.on_damage, player, -hp_change, reason, damage_type)
+		TypeEvent:trigger(damage_type, player, -hp_change, reason)
+	end
 
-local function register_api()
-	_G.damage = api
-end
+	return hp_change
+end, true)
 
 
-return {
-	init = function()
-		register_api()
-	end,
+--- @class Voxrame.damage
+damage = {
+	--- @type damage.Type
+	Type         = Type,
+
+	--- @type damage.Periodical
+	Periodical   = Periodical,
+
+	--- @type fun(callback:damage.callbacks.OnDamage)
+	on_damage    = Event:on(Event.Type.on_damage),
+
+	--- @param type     string damage type (`"fleshy"`,`"fire"`,..). One of registered by `damage.Type.register()`.
+	--- @param callback damage.callbacks.OnDamageOf
+	on_damage_of = function(type, callback)
+		TypeEvent:subscribe(type, callback)
+	end
 }
+
+
+return damage

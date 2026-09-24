@@ -1,5 +1,5 @@
 
 
 core.mod(function(mod)
-	require('damage').init()
+	require('damage')
 end)
