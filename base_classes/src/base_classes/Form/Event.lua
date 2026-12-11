@@ -43,7 +43,6 @@ Event.subscribers = {
 --- @param child_class GenericEvent?
 --- @return GenericEvent
 function Event:extended(child_class)
-	--- @type GenericEvent
 	child_class = child_class or {}
 
 	child_class.Type        = child_class.Type        or table.copy(Event.Type)

@@ -8,7 +8,7 @@ local math_pi, math_arctan, math_sqrt
 --- @field _life_timer           number
 --- @field _projectile_stack     ItemStack
 --- @field _rotation_formula     projectiles.Entity.RotationType
---- @field _shooter              ObjectRef|Player|Entity
+--- @field _shooter              ObjectRef|Player|Entity|nil
 --- @field _sound_played_times   integer
 --- @field _time_from_last_hit   number
 --- @field _timer_is_started     boolean

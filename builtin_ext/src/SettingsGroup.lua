@@ -59,8 +59,10 @@ function SettingsGroup:all()
 end
 
 --- @overload fun(name:string)
+---
 --- @param name    string name of the setting (key). Stripped key names are used (without group-name prefixes).
 --- @param default any    default value, if setting not found. [optional]
+---
 --- @return string|nil returns `nil` if setting not found and `default` not specified.
 function SettingsGroup:get(name, default)
 	return self.settings[name] or default
@@ -72,11 +74,12 @@ function SettingsGroup:get_position(name)
 	return core.string_to_pos(self.settings[name])
 end
 
---- @overload fun(name:string)
---- @generic B: boolean
+--- @overload fun(name:string, default:boolean): boolean
+---
 --- @param name     string  name of the setting (key). Stripped key names are used (without group-name prefixes).
---- @param default? B       default value, if setting not found. [optional]
---- @return B @ returns `nil` if setting not found and `default` not specified.
+--- @param default? boolean default value, if setting not found. [optional]
+---
+--- @return boolean? @ returns `nil` if setting not found and `default` not specified.
 function SettingsGroup:get_bool(name, default)
 	assert(default == nil or type(default) == 'boolean')
 

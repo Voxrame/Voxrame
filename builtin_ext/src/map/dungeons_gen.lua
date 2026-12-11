@@ -40,9 +40,10 @@ local MAX_NODES_TO_CEIL = 8 + 16 + 2
 --- @field ceiling RoomWall
 
 
----@param rc   MapPosition room center
----@param data table
----@param area VoxelArea
+--- @param rc   MapPosition room center
+--- @param data table
+--- @param area VoxelArea
+--- @return integer? wx_plus, integer? wx_minus, integer? wz_plus, integer? wz_minus
 local function find_room_walls_positions(rc, data, area)
 	local wx_plus, wx_minus, wz_plus, wz_minus
 	for delta = 1, MAX_NODES_TO_WALL do

@@ -221,7 +221,9 @@ function VoxelArea:place_pile(node_id, from, to, peak, fillness, param2)
 	from     = from     or self.MinEdge
 	to       = to       or self.MaxEdge
 	fillness = fillness or 0.75
-	from, to = vector_sort(from, to) --[[@as MapPosition, MapPosition]]
+	--- @cast from IntegerVector
+	--- @cast to   IntegerVector
+	from, to = vector_sort(from, to)
 
 	peak = peak or v(
 		math_floor((from.x + to.x) / 2),

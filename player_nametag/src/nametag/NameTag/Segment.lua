@@ -76,8 +76,8 @@ end
 --- Updates displaying name-tag
 --- @overload fun()
 --- @overload fun(value:string|nametag.NameTag.Segment.value_getter)
---- @param value string that will be displayed in this segment of NameTag. You can use `core.colorize()` for parts.
---- @param color string override color for this segment of NameTag. Default sets by `nametag.segments.add()`
+--- @param value? string that will be displayed in this segment of NameTag. You can use `core.colorize()` for parts.
+--- @param color? string override color for this segment of NameTag. Default sets by `nametag.segments.add()`
 function Segment:update(value, color)
 	if value then self:set_value(value, color) end
 

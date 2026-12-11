@@ -27,7 +27,7 @@ end
 
 --- @public
 --- @param tab base_classes.Form.Element.Tab
---- @return self|base_classes.Form.Mixin.WithTabs
+--- @return self
 function WithTabs:add_tab(tab)
 	tab = (tab.form ~= nil) and tab or Tab:new(self, tab)
 	self.tabs[#self.tabs+1] = tab
