@@ -26,7 +26,7 @@ function Segments.add(name, default_color, value_format, default_value)
 	}
 end
 
---- @return table<string,nametag.Segments.definition>|nametag.Segments.definition[]
+--- @return table<string,nametag.Segments.definition>
 function Segments.list()
 	return definitions_collection
 end

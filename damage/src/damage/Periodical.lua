@@ -2,12 +2,12 @@ local pairs, os_time, setmetatable
     = pairs, os.time, setmetatable
 
 --- @class damage.Periodical.Active
---- @field value  string               delta value, that will be applied every second.
---- @field till   number               time when periodical damage will be stopped.
---- @field reason PlayerHPChangeReason reason, which will be passed into `player:set_hp()`
+--- @field value  number                delta value, that will be applied every second.
+--- @field till   number                time when periodical damage will be stopped.
+--- @field reason PlayerHPChangeReason? reason, which will be passed into `player:set_hp()`
 
 --- Local storage of now active damages for players.
---- @type damage.Periodical.Active[string][string]
+--- @type table<string, table<string, damage.Periodical.Active>>
 local active_for = {
 	-- [player_name] = { fleshy = { value = -7, till = <time> } }
 }
@@ -46,7 +46,7 @@ function Periodical:start(type, value, seconds, reason)
 	}
 end
 
---- @return damage.Periodical.Active[]
+--- @return table<string, damage.Periodical.Active>
 function Periodical:active()
 	return active_for[self.player_name] or {}
 end

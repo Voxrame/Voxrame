@@ -2,7 +2,7 @@ local PlayerDefense = require('defense.PlayerDefense')
 local Event         = require('defense.Event')
 
 
---- @type defense.PlayerDefense[]|table<string,defense.PlayerDefense>
+--- @type table<string,defense.PlayerDefense>
 local player_defense = {}
 
 

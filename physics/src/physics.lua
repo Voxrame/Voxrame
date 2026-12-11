@@ -2,7 +2,7 @@ local PlayerPhysics = require('physics.PlayerPhysics')
 local Event         = require('physics.Event')
 
 
---- @type physics.PlayerPhysics[]|table<string,physics.PlayerPhysics>
+--- @type table<string,physics.PlayerPhysics>
 local player_physics = {}
 
 physics = {} -- luacheck: ignore unused global variable physics

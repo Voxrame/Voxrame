@@ -17,7 +17,7 @@ local Logger     = core.get_mod_logger()
 local ForPlayer = {
 	--- @type Player
 	player  = nil,    --- @diagnostic disable-line: assign-type-mismatch
-	--- @type effects.ForPlayer.Active[string][string]
+	--- @type table<string, table<string, effects.ForPlayer.Active>>
 	effects = {},     --- @diagnostic disable-line: assign-type-mismatch
 	--- @static
 	--- @type helpers.Logger
@@ -43,7 +43,7 @@ function ForPlayer:refresh_player(player)
 end
 
 --- @param name string|nil effect name
---- @return effects.ForPlayer.Active[string][string]|effects.ForPlayer.Active[string]
+--- @return table<string, table<string, effects.ForPlayer.Active>>|table<string, effects.ForPlayer.Active>
 function ForPlayer:get(name)
 	return name
 		and (self.effects[name] or nil)

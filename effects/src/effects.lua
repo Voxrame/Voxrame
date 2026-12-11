@@ -4,7 +4,7 @@ local ForPlayer  = require("effects.ForPlayer")
 local Processor  = require("effects.Processor")
 
 
---- @type effects.ForPlayer[]|table<string,effects.ForPlayer>
+--- @type table<string,effects.ForPlayer>
 local player_effects = {}
 
 effects = {} -- luacheck: ignore unused global variable effects

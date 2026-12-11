@@ -4,12 +4,12 @@ local WithDetached = {
 	--- @protected
 	--- @generic GenericDetachedInventory: base_classes.DetachedInventory
 	--- @type GenericDetachedInventory
-	inventory = nil,
+	inventory = nil,         --- @diagnostic disable-line: assign-type-mismatch
 	--- @static
 	--- @private
 	--- @generic GenericDetachedInventory: base_classes.DetachedInventory
 	--- @type GenericDetachedInventory
-	Inventory_class = false,
+	Inventory_class = false, --- @diagnostic disable-line: assign-type-mismatch
 }
 
 --- @static

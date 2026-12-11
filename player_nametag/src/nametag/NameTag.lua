@@ -8,7 +8,7 @@ local Segment = require("nametag.NameTag.Segment")
 local segments_definitions
 
 --- Local in memory storage
---- @type nametag.NameTag[]|table<string,nametag.NameTag>
+--- @type table<string,nametag.NameTag>
 local storage = {}
 
 --- @class nametag.NameTag
