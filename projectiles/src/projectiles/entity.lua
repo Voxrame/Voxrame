@@ -3,7 +3,7 @@ local math_pi, math_arctan, math_sqrt
 
 --- @alias projectiles.Entity.RotationType "pointed"|"rolling"
 
---- @class projectiles.Entity.LuaEntity: LuaEntity
+--- @class projectiles.Entity.LuaEntity: LuaEntity<projectiles.Entity.LuaEntity>
 --- @field _collision_count      integer
 --- @field _life_timer           number
 --- @field _projectile_stack     ItemStack
@@ -287,7 +287,8 @@ local register_projectile_entity = function(name, entity_reg)
 		visual_size            = { x = 1.5, y = 1.5, z = 1.5 },
 		use_texture_alpha      = false,
 	}
-	core.register_entity(name, {
+	--- @type projectiles.Entity.LuaEntity
+	local Entity = {
 		initial_properties = table.merge(initial_properties, entity_reg.initial_properties),
 		_life_timer         = entity_reg.life_timer or 90,
 		_shooter            = nil,
@@ -319,13 +320,14 @@ local register_projectile_entity = function(name, entity_reg)
 			end
 		end,
 		on_punch       = function(self, puncher, time_from_last_punch, tool_capabilities, dir, damage)
-			if not puncher:is_player() or not self._shooter then
+			if not puncher or not puncher:is_player() then
 				return
 			end
-
-			if not self._shooter:is_player() then
+			--- @cast puncher Player
+			if not self._shooter or not self._shooter:is_player() then
 				return
 			end
+			--- @cast self._shooter Player
 
 			if vector.length(self.object:get_velocity()) > 0 or self._shooter:get_player_name() ~= puncher:get_player_name() then
 				return
@@ -369,7 +371,8 @@ local register_projectile_entity = function(name, entity_reg)
 				end
 			end
 		end
-	})
+	}
+	core.register_entity(name, Entity)
 end
 
 return {
