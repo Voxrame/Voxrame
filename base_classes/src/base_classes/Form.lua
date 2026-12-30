@@ -12,7 +12,7 @@ local Element  = require('base_classes.Form.Element')
 --- @field personal      fun(self:self): self
 --- @field for_node      fun(self:self): self
 --- @field with_detached fun(self:self): self
---- @field with_tabs     fun(self:self, tabs:table<string,number>): self
+--- @field with_tabs     fun(self:self, tabs?:table<string,number>): self
 local Form = {
 	--- @type table<string,table>
 	will_mixed = {},

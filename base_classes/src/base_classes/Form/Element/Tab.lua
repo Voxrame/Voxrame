@@ -30,7 +30,7 @@ end
 
 --- @public
 --- Don't override this method, use `:instantiate()` instead.
---- @overload fun(form:base_classes.Form): base_classes.Form.Element.Tab
+--- @overload fun(form:base_classes.Form.Base): base_classes.Form.Element.Tab
 --- @param form     base_classes.Form.Base         parent form instance.
 --- @param instance base_classes.Form.Element.Tab  for quick instantiate [optional].
 --- @return base_classes.Form.Element.Tab
