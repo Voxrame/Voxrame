@@ -2,6 +2,9 @@ local setmetatable
     = setmetatable
 
 
+--- @alias Voxrame.Form.Element.Tab.Partial<T> { [P in keyof T]?: T[P] }
+--- @class Voxrame.Form.Element.Tab.Extended<T>: base_classes.Form.Element.Tab, T
+
 --- @class base_classes.Form.Element.Tab
 local Tab = {
 	--- @type string
@@ -21,9 +24,10 @@ local Tab = {
 }
 
 --- @public
---- @generic GenericTab: base_classes.Form.Element.Tab
---- @param child_class GenericTab
---- @return GenericTab
+--- @overload fun<T: base_classes.Form.Element.Tab>(child_class: T): T
+--- @generic GenericTab: { title?: string }
+--- @param child_class GenericTab | Voxrame.Form.Element.Tab.Partial<base_classes.Form.Element.Tab>
+--- @return Voxrame.Form.Element.Tab.Extended<GenericTab>
 function Tab:extended(child_class)
 	return setmetatable(child_class or {}, { __index = self })
 end
