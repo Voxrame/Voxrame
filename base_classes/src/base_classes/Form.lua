@@ -4,6 +4,9 @@ local Element  = require('base_classes.Form.Element')
 
 
 
+--- @alias Voxrame.Form.Partial<T> { [P in keyof T]?: T[P] }
+--- @class Voxrame.Form.Extended<T>: base_classes.Form.Base, T
+
 --- Facade `Form`: Factory(Generator) for Form Classes & its Elements.
 --- This class constructs for you a base form class.
 --- Use methods to mix functionality you need and then call `:extended()` method.
@@ -47,10 +50,10 @@ setmetatable(Form, {
 
 --- @public
 ---
---- @generic GenericForm: base_classes.Form.Base
---- @param child_class GenericForm
+--- @generic GenericForm: { NAME?: string }
+--- @param child_class GenericForm | Voxrame.Form.Partial<base_classes.Form.Base>
 ---
---- @return GenericForm
+--- @return Voxrame.Form.Extended<GenericForm>
 function Form:extended(child_class)
 	local class = BaseForm:extended(child_class or {})
 

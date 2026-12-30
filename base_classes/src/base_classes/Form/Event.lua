@@ -40,7 +40,8 @@ Event.subscribers = {
 }
 
 --- @generic GenericEvent: base_classes.Form.Event
---- @param child_class GenericEvent?
+--- @overload fun(): base_classes.Form.Event
+--- @param child_class GenericEvent
 --- @return GenericEvent
 function Event:extended(child_class)
 	child_class = child_class or {}

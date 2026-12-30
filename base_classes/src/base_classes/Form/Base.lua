@@ -31,9 +31,9 @@ function BaseForm:mix(mixin, ...)
 end
 
 --- @public
---- @generic GenericForm: base_classes.Form.Base
+--- @generic GenericForm: { NAME?: string }
 --- @param child_class GenericForm
---- @return GenericForm
+--- @return Voxrame.Form.Extended<GenericForm>
 function BaseForm:extended(child_class)
 	self = setmetatable(child_class or {}, { __index = self })
 
